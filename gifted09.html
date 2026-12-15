@@ -1,0 +1,697 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第 9 週｜全班統計器（教師講義版）</title>
+<style>
+:root{
+  --bg:#f5f2ec; --surface:#ffffff; --surface-2:#faf8f4;
+  --ink:#1d2b3a; --ink-soft:#43566b; --ink-faint:#6b7a8c;
+  --teal:#0d6e6a; --teal-deep:#0a4f4c; --teal-tint:#e0efed; --teal-line:#b7d9d6;
+  --amber:#a05a0a; --amber-tint:#fbeed9; --amber-line:#e6cfa4;
+  --pass:#256b34; --pass-tint:#e3f1e4; --fail:#a3362c; --fail-tint:#fae5e2;
+  --code-bg:#132535; --code-ink:#eaf2f7;
+  --border:#ddd6c8; --divider:#e7e2d7;
+  --radius:14px;
+  --shadow:0 1px 2px rgba(29,43,58,.05),0 4px 14px rgba(29,43,58,.06);
+  --font-body:"Microsoft JhengHei","PingFang TC","Noto Sans TC",system-ui,-apple-system,sans-serif;
+  --font-code:Consolas,"Courier New","Microsoft JhengHei",monospace;
+}
+*{box-sizing:border-box}
+html{font-size:20px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body);line-height:1.7}
+button,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px;border-radius:6px}
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+
+/* ── app shell ─────────────────────────── */
+.app{height:100vh;height:100dvh;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto}
+header{background:linear-gradient(135deg,#12333f,#0d4a48);color:#fff;display:flex;align-items:center;justify-content:space-between;gap:.8em;padding:.55em 1.2em;box-shadow:0 2px 10px rgba(18,51,63,.25)}
+.brand{display:flex;align-items:center;gap:.7em;min-width:0}
+.brand-mark{flex:none;width:2.2em;height:2.2em;border-radius:.6em;background:rgba(255,255,255,.14);display:grid;place-items:center;font-size:.9em;font-weight:700;letter-spacing:.05em}
+.brand-text{min-width:0}
+.brand-week{font-size:.72em;font-weight:700;letter-spacing:.14em;color:#9fd6cf;text-transform:uppercase}
+.brand-title{font-size:.95em;font-weight:700;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tools{display:flex;align-items:center;gap:.4em;flex:none}
+.tools button{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);color:#fff;border-radius:.55em;padding:.3em .65em;font-size:.8em;cursor:pointer;transition:background .18s}
+.tools button:hover{background:rgba(255,255,255,.25)}
+
+main{min-height:0;overflow:auto;padding:1.4em 1.2em 2.6em;scrollbar-width:thin}
+.slide{display:none;max-width:60em;margin:0 auto}
+.slide.active{display:block}
+
+footer{background:#12333f;color:#fff}
+.progress{height:.28em;background:rgba(255,255,255,.18)}
+.progress-fill{height:100%;width:0;background:linear-gradient(90deg,#2fb3a6,#e8b04b);border-radius:0 99em 99em 0;transition:width .25s ease}
+.footer-bar{display:flex;align-items:center;justify-content:space-between;gap:.6em;padding:.55em 1.2em;flex-wrap:wrap}
+.footer-bar button{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);color:#fff;border-radius:.55em;padding:.35em .8em;font-size:.85em;cursor:pointer;transition:background .18s}
+.footer-bar button:hover:not(:disabled){background:rgba(255,255,255,.28)}
+.footer-bar button:disabled{opacity:.35;cursor:default}
+.jump-wrap{flex:1;min-width:8em;max-width:22em}
+.jump-wrap select{width:100%;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);color:#fff;border-radius:.55em;padding:.35em .5em;font-size:.8em;cursor:pointer}
+.jump-wrap select option{color:#1d2b3a;background:#fff}
+#count{font-size:.8em;color:#bcd9d6;font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* ── slide content ─────────────────────── */
+.kicker{font-size:.72em;font-weight:700;letter-spacing:.18em;color:var(--teal);margin:0 0 .6em}
+.kicker::before{content:"";display:inline-block;width:1.6em;height:.22em;background:var(--teal);border-radius:99em;margin-right:.55em;vertical-align:middle}
+h1{font-size:1.75em;line-height:1.3;margin:0 0 .65em;color:#16334a;text-wrap:balance}
+h1 small{display:block;font-size:.55em;font-weight:500;color:var(--ink-faint);margin-top:.35em;letter-spacing:.04em}
+p{margin:.7em 0}
+.lead{font-size:1.12em}
+.hint-line{font-size:.75em;color:var(--ink-faint);margin-top:1.6em}
+
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:1.1em 1.25em;margin:1em 0}
+.card > :first-child{margin-top:0}
+.card > :last-child{margin-bottom:0}
+
+.goal-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(13em,1fr));gap:.8em;margin:1.2em 0}
+.goal{background:var(--surface);border:1px solid var(--border);border-left:.4em solid var(--teal);border-radius:12px;padding:.85em 1em;box-shadow:var(--shadow)}
+.goal-top{display:flex;align-items:center;gap:.55em;margin-bottom:.3em}
+.goal-num{flex:none;width:1.55em;height:1.55em;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font-size:.75em;font-weight:700}
+.goal strong{font-size:.92em}
+.goal p{margin:.15em 0 0;font-size:.8em;color:var(--ink-soft);line-height:1.6}
+
+.callout{background:var(--teal-tint);border:1px solid var(--teal-line);border-left:.4em solid var(--teal);border-radius:12px;padding:.9em 1.1em;margin:1.1em 0;font-size:.95em}
+.callout strong{color:var(--teal-deep)}
+.note{background:#f8f0fa;border:1px solid #dcc6ea;border-left:.4em solid #8a4fb8;border-radius:12px;padding:.9em 1.1em;margin:1.1em 0;font-size:.8em;color:#4d3a60}
+.note strong{color:#6d3a99}
+
+.threshold{background:var(--amber-tint);border:1px solid var(--amber-line);border-left:.4em solid var(--amber);border-radius:12px;padding:.9em 1.1em;margin:1.1em 0;font-size:.95em}
+.threshold strong{color:var(--amber)}
+.sample{background:var(--surface-2);border:1px dashed var(--border);border-radius:12px;padding:.85em 1.1em;margin:1.1em 0;font-size:.9em}
+.sample .io{font-family:var(--font-code);font-size:.95em;background:#fff;border:1px solid var(--border);border-radius:8px;padding:.35em .7em;display:inline-block;margin:.2em .3em .2em 0}
+
+/* number line */
+.numline{margin:1.4em 0;display:flex;align-items:stretch;gap:0}
+.nl-zone{flex:1;display:flex;align-items:center;justify-content:center;gap:.9em;padding:.9em .4em;font-family:var(--font-code);font-size:1em}
+.nl-zone.no{background:var(--fail-tint);border:1px solid #e8bcb6;border-radius:12px 0 0 12px;color:var(--fail)}
+.nl-zone.yes{background:var(--pass-tint);border:1px solid #bcd8bd;border-radius:0 12px 12px 0;color:var(--pass)}
+.nl-zone em{font-family:var(--font-body);font-style:normal;font-weight:700;font-size:.78em}
+.nl-mark{flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.2em;background:var(--amber);color:#fff;font-weight:700;padding:.55em .95em;margin:0 -.35em;z-index:1;box-shadow:0 4px 12px rgba(160,90,10,.35);border-radius:10px}
+.nl-mark b{font-family:var(--font-code);font-size:1.25em;line-height:1}
+.nl-mark span{font-size:.62em;letter-spacing:.1em}
+
+/* if/else branch */
+.branch{margin:1.3em 0;text-align:center}
+.branch-q{display:inline-block;background:#16334a;color:#fff;border-radius:99em;padding:.45em 1.3em;font-family:var(--font-code);font-size:.95em;box-shadow:var(--shadow)}
+.branch-q::before{content:"if ("}.branch-q::after{content:")"}
+.branch-paths{display:grid;grid-template-columns:1fr 1fr;gap:.8em;margin-top:1em}
+.path{border-radius:12px;padding:.8em .9em;text-align:center;border:1px solid}
+.path .path-label{display:inline-block;font-weight:700;font-size:.8em;border-radius:99em;padding:.15em .95em;margin-bottom:.45em}
+.path.yes{background:var(--pass-tint);border-color:#bcd8bd}
+.path.yes .path-label{background:var(--pass);color:#fff}
+.path.no{background:var(--fail-tint);border-color:#e8bcb6}
+.path.no .path-label{background:var(--fail);color:#fff}
+.path-body{font-family:var(--font-code);font-size:.95em}
+
+/* rule chips */
+.rule-demo{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:.8em;margin:1.2em 0}
+.rule-item{border-radius:12px;padding:.9em 1em;text-align:center;border:1px solid}
+.rule-item .rule-pts{display:block;font-family:var(--font-code);font-size:1.5em;font-weight:700;line-height:1.1}
+.rule-item .rule-word{display:inline-block;margin-top:.4em;font-weight:700;font-size:.85em;border-radius:99em;padding:.2em 1em;color:#fff}
+.rule-item.pass{background:var(--pass-tint);border-color:#bcd8bd}
+.rule-item.pass .rule-word{background:var(--pass)}
+.rule-item.fail{background:var(--fail-tint);border-color:#e8bcb6}
+.rule-item.fail .rule-word{background:var(--fail)}
+.rule-item small{display:block;font-size:.7em;color:var(--ink-faint);margin-top:.45em}
+
+/* code block */
+.code{position:relative;background:var(--code-bg);border-radius:var(--radius);margin:1.1em 0;box-shadow:var(--shadow);overflow:hidden}
+.code-lang{position:absolute;left:.9em;top:.7em;font-size:.62em;font-weight:700;letter-spacing:.16em;color:#7fb8c9;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:99em;padding:.2em .8em}
+.copy{position:absolute;right:.7em;top:.6em;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);color:#eaf2f7;border-radius:8px;padding:.25em .7em;font-size:.68em;cursor:pointer;transition:background .18s}
+.copy:hover{background:rgba(255,255,255,.22)}
+.code pre{overflow:auto;color:var(--code-ink);padding:2.6em 1.2em 1.1em;margin:0;font-family:var(--font-code);font-size:.88em;line-height:1.65;-webkit-overflow-scrolling:touch}
+.code pre code{font:inherit}
+.code .hl{color:#e8b04b}
+.code .kw{color:#6fd3c5}
+.code .st{color:#f4a4a0}
+
+/* table */
+.table{overflow:auto;margin:1.1em 0;border-radius:12px;border:1px solid var(--border);box-shadow:var(--shadow)}
+table{border-collapse:collapse;width:100%;background:var(--surface);font-size:.88em}
+td,th{border-bottom:1px solid var(--divider);padding:.65em .85em;text-align:left;vertical-align:top}
+th{background:#eef3f0;color:#16334a;font-size:.92em;white-space:nowrap}
+tr:last-child td{border-bottom:none}
+td.num,th.num{font-family:var(--font-code);white-space:nowrap}
+td .tag{display:inline-block;font-size:.78em;font-weight:700;border-radius:6px;padding:.08em .55em}
+td .tag.p{background:var(--pass-tint);color:var(--pass)}
+td .tag.f{background:var(--fail-tint);color:var(--fail)}
+td .tag.g{background:#f9f0d2;color:#6d5400}
+
+/* details */
+details{background:var(--surface);border:1px solid var(--border);border-radius:12px;margin:.8em 0;box-shadow:var(--shadow);overflow:hidden}
+summary{cursor:pointer;font-weight:700;padding:.8em 1.1em;display:flex;align-items:center;gap:.55em;font-size:.92em;color:var(--teal-deep);background:var(--surface-2);border-bottom:1px solid transparent;list-style:none;user-select:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"＋";flex:none;width:1.5em;height:1.5em;border-radius:50%;background:var(--teal-tint);color:var(--teal-deep);display:grid;place-items:center;font-weight:700;font-size:.85em;transition:transform .18s}
+details[open] summary::before{content:"－"}
+details[open] summary{border-bottom-color:var(--divider)}
+details > div, details > p{padding:.9em 1.15em;margin:0}
+details > :last-child{padding-bottom:1.05em}
+details .code{margin:.6em 0}
+
+
+/* tier + trace (week5) */
+.tiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));gap:.7em;margin:1.1em 0}
+.tier{border-radius:12px;padding:.85em 1em;text-align:center;border:1px solid}
+.tier b{display:block;font-size:1.08em}
+.tier .rng{display:block;font-size:.82em;margin-top:.25em}
+.tier small{display:block;color:var(--ink-faint);font-size:.72em;margin-top:.35em}
+.tier.gold{background:#f9f0d2;border-color:#e0cc93;color:#6d5400}
+.tier.silver{background:#e9edf3;border-color:#c4cfdd;color:#3d4c66}
+.tier.none{background:var(--fail-tint);border-color:#e8bcb6;color:var(--fail)}
+.trace{margin:1em 0}
+.trace-head{font-weight:700;margin:.9em 0 .4em}
+.tstep{display:flex;align-items:center;justify-content:space-between;gap:.8em;border-radius:10px;padding:.55em .95em;border:1px solid;font-family:var(--font-code);font-size:.88em;margin:.45em 0;flex-wrap:wrap}
+.tstep .verdict{font-family:var(--font-body);font-weight:700;font-size:.85em;white-space:nowrap}
+.tstep.miss{background:var(--surface-2);border-color:var(--border);color:var(--ink-soft)}
+.tstep.miss .verdict{color:var(--fail)}
+.tstep.hit{background:var(--pass-tint);border-color:#bcd8bd;color:var(--pass)}
+.tstep.hit .verdict{color:var(--pass)}
+
+/* duo comparison (week6) */
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:.8em;margin:1.1em 0}
+.duo .code{margin:.4em 0}
+.duo-label{font-weight:700;font-size:.9em;margin-bottom:.35em;color:var(--teal-deep)}
+@media (max-width:900px){.duo{grid-template-columns:1fr}}
+
+/* for-parts (week7) + duo mobile fix */
+.duo>div{min-width:0}
+.for-parts{display:grid;grid-template-columns:repeat(3,1fr);gap:.6em;margin:1.1em 0}
+.for-part{background:#fff;border:1px solid var(--line);border-radius:12px;padding:.7em .8em;text-align:center;box-shadow:var(--shadow)}
+.for-part b{display:block;color:var(--teal-deep);margin-bottom:.25em;font-size:.9em}
+.for-part code{font-family:var(--font-code);font-size:.92em}
+@media (max-width:640px){.for-parts{grid-template-columns:1fr}}
+/* quiz */
+.quiz{margin:1em 0}
+.quiz fieldset{border:1px solid var(--border);border-radius:12px;margin:.8em 0;background:var(--surface);box-shadow:var(--shadow);padding:0;overflow:hidden}
+.quiz legend{font-weight:700;padding:.75em 1.05em .45em;font-size:.92em;width:100%}
+.quiz label{display:flex;align-items:flex-start;gap:.55em;padding:.5em 1.05em;cursor:pointer;font-size:.88em;border-top:1px solid var(--divider);margin:0;transition:background .15s}
+.quiz label:hover{background:var(--surface-2)}
+.quiz input{margin-top:.32em;accent-color:var(--teal);flex:none}
+.quiz-actions{display:flex;align-items:center;gap:.7em;flex-wrap:wrap;margin-top:.6em}
+.btn{background:var(--teal);color:#fff;border:none;border-radius:10px;padding:.55em 1.25em;font-weight:700;font-size:.9em;cursor:pointer;box-shadow:var(--shadow);transition:background .18s}
+.btn:hover{background:var(--teal-deep)}
+.btn.ghost{background:transparent;color:var(--teal-deep);border:1px solid var(--teal-line);box-shadow:none}
+#feedback{font-weight:700;font-size:.9em}
+#feedback.ok{color:var(--pass)}
+#feedback.no{color:var(--fail)}
+
+ol,ul{padding-left:1.5em}
+li{margin:.4em 0}
+code.inline{background:#eef0e9;border:1px solid var(--border);border-radius:6px;padding:.08em .4em;font-family:var(--font-code);font-size:.9em}
+
+.fill{font-family:var(--font-code);letter-spacing:.06em}
+
+@media (max-width:640px){
+  html{font-size:17px}
+  .brand-title{font-size:.85em}
+  .tools button .lbl{display:none}
+  main{padding:1em .85em 2.2em}
+  .branch-paths{grid-template-columns:1fr}
+  .nl-zone{flex-wrap:wrap}
+  .footer-bar{flex-wrap:nowrap;gap:.45em}
+  .footer-bar button{padding:.35em .5em;font-size:.78em;white-space:nowrap}
+  .jump-wrap{min-width:0}
+  #count{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div class="app">
+
+<header>
+  <div class="brand">
+    <div class="brand-mark" aria-hidden="true">W9</div>
+    <div class="brand-text">
+      <div class="brand-week">第 9 週｜Code::Blocks・C++</div>
+      <div class="brand-title">全班統計器：計數器與巢狀迴圈</div>
+    </div>
+  </div>
+  <div class="tools">
+    <button id="fminus" type="button" aria-label="縮小字體"><span class="lbl">字體</span>−</button>
+    <button id="fplus" type="button" aria-label="放大字體"><span class="lbl">字體</span>＋</button>
+    <button id="fs" type="button"><span class="lbl">全螢幕</span>⛶</button>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="slide" id="slide-1" data-title="今日目標">
+  <p class="kicker">第 9 週｜教師講義版</p>
+  <h1>全班統計器<small>校園闖關點數計算器（八）</small></h1>
+  <p class="lead">前八週的招式，今天合體成一支<strong>真正有用的程式</strong>：輸入全班 20 位同學的成績，程式自己數出<strong>幾人金牌、幾人銀牌、幾人未過關</strong>。</p>
+  <div class="goal-grid">
+    <div class="goal"><div class="goal-top"><span class="goal-num">1</span><strong>三個計數器</strong></div><p>金牌、銀牌、未過關，各有一個。</p></div>
+    <div class="goal"><div class="goal-top"><span class="goal-num">2</span><strong>把印字換成數人頭</strong></div><p>判斷完不再印字，而是把計數器加 1。</p></div>
+    <div class="goal"><div class="goal-top"><span class="goal-num">3</span><strong>巢狀迴圈</strong></div><p>外層數學生、內層數關卡。</p></div>
+    <div class="goal"><div class="goal-top"><span class="goal-num">4</span><strong>自己檢查答案</strong></div><p>三個人數加起來，必須剛好是 20。</p></div>
+  </div>
+  <div class="callout"><strong>今天的階梯：</strong>必做一（第 6 頁）完成後，再挑戰必做二（第 8 頁）。兩個都完成，就是完整的統計器。</div>
+  <p class="hint-line">操作：底部按鈕或鍵盤 ← → 翻頁；手機可左右滑動；內容過長時在當頁向下捲動。</p>
+<aside class="note"><strong>備課與帶領：</strong>0–2 分鐘。本週是八週招式的合體課，先講階梯：必做一人人要完成，必做二給進度快的同學。時間不夠時，全班停在必做一也算達標。</aside></section>
+
+<section class="slide" id="slide-2" data-title="先回顧：你的武器清單">
+  <p class="kicker">回顧</p>
+  <h1>先回顧：你的武器清單</h1>
+  <div class="card">
+    <ul>
+      <li><strong>第 2–3 週：</strong>變數與累加——<code class="inline">taskPoints</code> 加總、固定加 5 點。</li>
+      <li><strong>第 4–6 週：</strong>判斷——if / else、else if、巢狀（先過大門，門內再分等級）。</li>
+      <li><strong>第 7 週：</strong>for 迴圈，<code class="inline">taskPoints = 0</code> 歸零後一圈一圈加。</li>
+      <li><strong>第 8 週：</strong>while 迴圈與哨兵值，以及自己做的計數器 <code class="inline">roundCount</code>。</li>
+    </ul>
+  </div>
+  <div class="card">
+    <p><strong>問題一：</strong>以前判斷完，程式做的事是什麼？</p>
+    <details><summary>核對答案</summary><p>用 <code class="inline">cout</code> 印出「金牌」「銀牌」或「未過關」。</p></details>
+    <p><strong>問題二：</strong>如果有 20 位同學，每人都印一行，你要怎麼知道「一共幾人金牌」？</p>
+    <details><summary>核對答案</summary><p>只能自己數。今天讓程式替我們數：不再印字，而是<strong>把對應的計數器加 1</strong>。</p></details>
+  </div>
+<aside class="note"><strong>備課與帶領：</strong>2–4 分鐘。快速喚醒記憶，問題二讓學生卡在「要自己數」，帶出今天的動機：讓程式替我們數。</aside></section>
+
+<section class="slide" id="slide-3" data-title="新概念：三個計數器">
+  <p class="kicker">新概念</p>
+  <h1>三個計數器：金牌、銀牌、未過關</h1>
+  <p>還記得第 8 週的 <code class="inline">roundCount</code> 嗎？今天要三個，每個分支對應一個：</p>
+  <div class="code"><span class="code-lang">C++</span><button class="copy" type="button">複製</button><pre><code><span class="kw">int</span> goldCount = 0;
+<span class="kw">int</span> silverCount = 0;
+<span class="kw">int</span> failCount = 0;      // 三個都在迴圈之前歸零
+
+// 迴圈裡，判斷完之後：
+goldCount = goldCount + 1;      // 金牌的分支
+silverCount = silverCount + 1;  // 銀牌的分支
+failCount = failCount + 1;      // 未過關的分支</code></pre></div>
+  <ul>
+    <li><strong>歸零放在迴圈之前，只做一次。</strong>放進迴圈裡，每位同學都會把它洗成 0。</li>
+    <li><strong>印出放在迴圈之後，只做一次。</strong>全班都數完，才一次印出三個人數。</li>
+    <li>每位同學<strong>只會走進一個分支</strong>，所以只有一個計數器加 1。</li>
+  </ul>
+  <div class="callout"><strong>本週最關鍵的轉念：</strong>以前判斷完「印字」，現在判斷完「數人頭」。</div>
+<aside class="note"><strong>備課與帶領：</strong>4–7 分鐘。強調兩個位置：歸零在迴圈之前、印出在迴圈之後。用第 8 週 roundCount 當橋，學生已經會一個計數器，今天只是三個。</aside></section>
+
+<section class="slide" id="slide-4" data-title="對照：印字 vs 數人頭">
+  <p class="kicker">對照</p>
+  <h1>以前印字，現在數人頭</h1>
+  <div class="duo">
+    <div>
+      <div class="duo-label">以前：每人印一行</div>
+      <div class="code"><pre><code>if (totalPoints >= 60) {
+    if (totalPoints >= 90) {
+        cout << "金牌" << endl;
+    } else {
+        cout << "銀牌" << endl;
+    }
+} else {
+    cout << "未過關" << endl;
+}</code></pre></div>
+    </div>
+    <div>
+      <div class="duo-label">今天：每人數一次</div>
+      <div class="code"><pre><code>if (totalPoints >= 60) {
+    if (totalPoints >= 90) {
+        goldCount = goldCount + 1;
+    } else {
+        silverCount = silverCount + 1;
+    }
+} else {
+    failCount = failCount + 1;
+}</code></pre></div>
+    </div>
+  </div>
+  <ul>
+    <li><strong>判斷的結構一個字都沒改：</strong>大門、門內、else 配對，全部跟第 6 週一樣。</li>
+    <li><strong>只有「做的事」換了：</strong>三個 <code class="inline">cout</code> 換成三個加 1。</li>
+  </ul>
+  <div class="callout"><strong>看出來了嗎？</strong>巢狀 if 的三個出口，正好對應三個計數器。</div>
+<aside class="note"><strong>備課與帶領：</strong>7–9 分鐘。並排對照，讓學生自己指出「結構沒變，三個 cout 換成三個加 1」。這是本週最關鍵的轉念，值得停一下確認全班都看懂。</aside></section>
+
+<section class="slide" id="slide-5" data-title="追蹤：三位同學">
+  <p class="kicker">核心觀念</p>
+  <h1>追蹤：三位同學走進統計器</h1>
+  <p>三位同學的三關總和分別是 <code class="inline">60</code>、<code class="inline">85</code>、<code class="inline">30</code>（總點數要再加 5）：</p>
+  <div class="trace">
+    <div class="trace-head">三個計數器的變化（金牌／銀牌／未過關）</div>
+    <div class="tstep hit"><span>第 1 位：60 + 5 = 65，65 >= 60 進門，65 >= 90 不成立</span><span class="verdict">銀牌 +1 → 0 / 1 / 0</span></div>
+    <div class="tstep hit"><span>第 2 位：85 + 5 = 90，90 >= 60 進門，90 >= 90 成立</span><span class="verdict">金牌 +1 → 1 / 1 / 0</span></div>
+    <div class="tstep miss"><span>第 3 位：30 + 5 = 35，35 >= 60 不成立</span><span class="verdict">未過關 +1 → 1 / 1 / 1</span></div>
+  </div>
+  <div class="threshold"><strong>想一想：</strong>三位同學都處理完，三個人數加起來是多少？如果有 20 位呢？</div>
+  <div class="callout"><strong>自我檢查法：</strong>金牌 + 銀牌 + 未過關，一定等於全班人數。不等於，就是有人漏數或重複數。</div>
+<aside class="note"><strong>備課與帶領：</strong>9–13 分鐘。在黑板畫三格計數器，逐位同學更新。要聽到「每位同學只會走進一個分支」。順便引出：三個加起來一定等於人數。</aside></section>
+
+<section class="slide" id="slide-6" data-title="必做一：統計器">
+  <p class="kicker">必做一</p>
+  <h1>必做一：全班統計器</h1>
+  <ol>
+    <li>開啟上週已能執行的 Code::Blocks 專案，先把 main.cpp 另存備份。</li>
+    <li>用下方程式完整取代內容，不要出現兩個 <code class="inline">main()</code>。每位同學輸入的是<strong>三關的總和</strong>，共 20 個數字。</li>
+    <li>按 <span class="fill">F9</span>（Build and run），貼上下方的測試輸入，按 Enter。</li>
+    <li>預期畫面印出：<span class="fill">金牌：6</span>、<span class="fill">銀牌：8</span>、<span class="fill">未過關：6</span>。</li>
+  </ol>
+  <div class="code"><span class="code-lang">C++</span><button class="copy" type="button">複製</button><pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int goldCount = 0;
+    int silverCount = 0;
+    int failCount = 0;
+    int bonusPoints = 5;
+    int taskPoints;
+
+    for (int i = 1; i <= 20; i++) {
+        cin >> taskPoints;
+        int totalPoints = taskPoints + bonusPoints;
+
+        <span class="kw">if</span> (totalPoints <span class="hl">>=</span> 60) {
+            <span class="kw">if</span> (totalPoints <span class="hl">>=</span> 90) {
+                goldCount = goldCount + 1;
+            } <span class="kw">else</span> {
+                silverCount = silverCount + 1;
+            }
+        } <span class="kw">else</span> {
+            failCount = failCount + 1;
+        }
+    }
+
+    cout << <span class="st">"金牌："</span> << goldCount << endl;
+    cout << <span class="st">"銀牌："</span> << silverCount << endl;
+    cout << <span class="st">"未過關："</span> << failCount << endl;
+    return 0;
+}</code></pre></div>
+  <div class="code"><span class="code-lang">測試輸入</span><button class="copy" type="button">複製</button><pre><code>60 54 85 30 55 100 0 84 70 86 50 65 90 56 10 75 88 40 80 95</code></pre></div>
+  <details><summary>畫面沒有反應？</summary><p>程式在等 20 個數字，數字之間用空格或換行分開都可以。若人數不是 20 加起來，先檢查三個計數器是不是都在迴圈<strong>之前</strong>歸零。</p></details>
+<aside class="note"><strong>備課與帶領：</strong>13–21 分鐘。必做一，先貼測資再看結果：金牌 6、銀牌 8、未過關 6。常見錯誤：計數器宣告在迴圈裡（每圈洗成 0）、cout 放在迴圈裡（印 20 次）。</aside></section>
+
+<section class="slide" id="slide-7" data-title="新概念：巢狀迴圈">
+  <p class="kicker">新概念</p>
+  <h1>巢狀迴圈：迴圈裡面再放迴圈</h1>
+  <p>真實的情況是：每位同學<strong>有三關</strong>要輸入。外層數同學，內層數關卡：</p>
+  <div class="code"><span class="code-lang">C++</span><button class="copy" type="button">複製</button><pre><code><span class="kw">for</span> (<span class="kw">int</span> i = 1; i <span class="hl">&lt;=</span> 20; i++) {        // 外層：第 i 位同學
+    <span class="kw">int</span> taskPoints = 0;             // 每位同學開頭歸零
+    <span class="kw">for</span> (<span class="kw">int</span> j = 1; j <span class="hl">&lt;=</span> 3; j++) {    // 內層：第 j 關
+        cin >> points;
+        taskPoints = taskPoints + points;
+    }
+    // 內層結束：這位同學的三關加完了
+}</code></pre></div>
+  <div class="trace">
+    <div class="trace-head">兩層迴圈怎麼走</div>
+    <div class="tstep hit"><span>i = 1：j 跑 1、2、3</span><span class="verdict">讀 3 個數字，taskPoints 歸零後加總</span></div>
+    <div class="tstep hit"><span>i = 2：j 又從 1 跑到 3</span><span class="verdict">再讀 3 個數字，taskPoints 重新歸零</span></div>
+    <div class="tstep miss"><span>i = 20：j 跑完 3 之後</span><span class="verdict">全部結束，共讀 20 × 3 = 60 個數字</span></div>
+  </div>
+  <ul>
+    <li><strong>內層整個跑完，外層才前進一格</strong>——像時鐘，分針走完一圈，時針才走一格。</li>
+    <li><strong>內層要用 j，不能再用 i</strong>，否則兩層搶同一個計數器。</li>
+    <li><span class="fill">taskPoints = 0</span> 放在<strong>外層裡面、內層之前</strong>：每位同學各算各的。</li>
+  </ul>
+  <div class="callout"><strong>跟第 6 週平行：</strong>那時是「判斷裡面再放判斷」，今天是「迴圈裡面再放迴圈」。</div>
+<aside class="note"><strong>備課與帶領：</strong>21–25 分鐘。這頁是新概念，只講不練。用時鐘比喻，並問「cin 一共會執行幾次」，要聽到 60。強調內層用 j、taskPoints 歸零放外層裡面。未完成必做一的同學，這頁只聽不動手。</aside></section>
+
+<section class="slide" id="slide-8" data-title="必做二：每人三關">
+  <p class="kicker">必做二</p>
+  <h1>必做二：每位同學輸入三關</h1>
+  <div class="card">
+    <p><strong>任務：</strong>把必做一改成<strong>每位同學輸入三個關卡點數</strong>（共 60 個數字），用巢狀迴圈在程式裡自己加總。<strong>人數統計一行都不用改，結果必須跟必做一相同。</strong></p>
+    <p>預期畫面印出：<span class="fill">金牌：6</span>、<span class="fill">銀牌：8</span>、<span class="fill">未過關：6</span>。</p>
+  </div>
+  <div class="code"><span class="code-lang">測試輸入</span><button class="copy" type="button">複製</button><pre><code>20 20 20
+18 18 18
+28 28 29
+10 10 10
+18 18 19
+33 33 34
+0 0 0
+28 28 28
+23 23 24
+28 28 30
+16 16 18
+21 21 23
+30 30 30
+18 18 20
+3 3 4
+25 25 25
+29 29 30
+13 13 14
+26 26 28
+31 31 33</code></pre></div>
+  <details><summary>提示：要改哪裡？</summary><p>把 <code class="inline">cin >> taskPoints;</code> 換成「歸零、內層 for 讀三次、加總」。<strong>taskPoints 要宣告在外層迴圈裡面</strong>，才會每位同學歸零一次。內層用 j。</p></details>
+  <details><summary>完成後核對參考程式</summary>
+    <div class="code"><span class="code-lang">C++</span><button class="copy" type="button">複製</button><pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int goldCount = 0;
+    int silverCount = 0;
+    int failCount = 0;
+    int bonusPoints = 5;
+    int points;
+
+    for (int i = 1; i <span class="hl">&lt;=</span> 20; i++) {
+        int taskPoints = 0;
+        for (int j = 1; j <span class="hl">&lt;=</span> 3; j++) {
+            cin >> points;
+            taskPoints = taskPoints + points;
+        }
+        int totalPoints = taskPoints + bonusPoints;
+
+        <span class="kw">if</span> (totalPoints <span class="hl">>=</span> 60) {
+            <span class="kw">if</span> (totalPoints <span class="hl">>=</span> 90) {
+                goldCount = goldCount + 1;
+            } <span class="kw">else</span> {
+                silverCount = silverCount + 1;
+            }
+        } <span class="kw">else</span> {
+            failCount = failCount + 1;
+        }
+    }
+
+    cout << <span class="st">"金牌："</span> << goldCount << endl;
+    cout << <span class="st">"銀牌："</span> << silverCount << endl;
+    cout << <span class="st">"未過關："</span> << failCount << endl;
+    return 0;
+}</code></pre></div>
+  </details>
+  <div class="callout"><strong>挑戰（選做）：</strong>再加一行，印出「過關人數」（金牌加銀牌）。只需要一個運算，不需要新的計數器。</div>
+<aside class="note"><strong>備課與帶領：</strong>25–33 分鐘。必做二，進度快的同學動手，其餘同學可觀摩或繼續完成必做一。結果必須跟必做一一樣，這是第五次重構驗證。挑戰題：passCount 不需新計數器，直接 goldCount + silverCount。</aside></section>
+
+<section class="slide" id="slide-9" data-title="用資料檢查：邊界全覆蓋">
+  <p class="kicker">測試</p>
+  <h1>用資料檢查：邊界全覆蓋</h1>
+  <p>測試資料刻意放進幾位<strong>卡在邊界上</strong>的同學。兩種版本（必做一、必做二）的人數，必須完全相同。</p>
+  <div class="table"><table>
+    <tr><th>三關總和</th><th>總點數（+5）</th><th>應該算成</th><th>測試目的</th></tr>
+    <tr><td class="num">54</td><td class="num">59</td><td><span class="tag f">未過關</span></td><td>差一點過關</td></tr>
+    <tr><td class="num">55</td><td class="num">60</td><td><span class="tag p">銀牌</span></td><td>剛好過關</td></tr>
+    <tr><td class="num">56</td><td class="num">61</td><td><span class="tag p">銀牌</span></td><td>過關未達金牌</td></tr>
+    <tr><td class="num">84</td><td class="num">89</td><td><span class="tag p">銀牌</span></td><td>差一點金牌</td></tr>
+    <tr><td class="num">85</td><td class="num">90</td><td><span class="tag g">金牌</span></td><td>剛好金牌</td></tr>
+    <tr><td class="num">86</td><td class="num">91</td><td><span class="tag g">金牌</span></td><td>超過一點</td></tr>
+    <tr><td class="num">0</td><td class="num">5</td><td><span class="tag f">未過關</span></td><td>全部為零</td></tr>
+    <tr><td class="num">100</td><td class="num">105</td><td><span class="tag g">金牌</span></td><td>範圍上限</td></tr>
+  </table></div>
+  <div class="threshold"><strong>全班合計：</strong>金牌 6 + 銀牌 8 + 未過關 6 = <strong>20</strong>。三個人數加起來不是 20，就是有人漏數或重複數。</div>
+  <div class="sample">自己改一個人：把某位同學的總和改成 <span class="fill">＿＿＿</span>　預測哪個人數會 +1、哪個 -1：<span class="fill">＿＿＿＿＿</span>　實際：<span class="fill">＿＿＿＿＿</span></div>
+<aside class="note"><strong>備課與帶領：</strong>33–36 分鐘。邊界全覆蓋，一組測資同時驗證所有臨界條件。「合計 20」是自我檢查法，下一頁會示範它的限制。</aside></section>
+
+<section class="slide" id="slide-10" data-title="忘了每人歸零">
+  <p class="kicker">除錯</p>
+  <h1>忘了每位同學歸零：人數怪怪的</h1>
+  <div class="code"><span class="code-lang">C++</span><button class="copy" type="button">複製</button><pre><code><span class="kw">int</span> taskPoints = 0;        // 放在外層迴圈之前
+<span class="kw">for</span> (<span class="kw">int</span> i = 1; i <span class="hl">&lt;=</span> 20; i++) {
+    <span class="kw">for</span> (<span class="kw">int</span> j = 1; j <span class="hl">&lt;=</span> 3; j++) {
+        cin >> points;
+        taskPoints = taskPoints + points;
+    }
+    <span class="kw">int</span> totalPoints = taskPoints + bonusPoints;
+    // 判斷與計數……（其餘都沒改）
+}</code></pre></div>
+  <p>用必做二的測試資料執行，畫面印出「金牌：19、銀牌：1、未過關：0」。三個人數加起來是 20，可是答案明顯不對。哪裡錯了？</p>
+  <details><summary>顯示修正與原因</summary><p><strong>taskPoints 沒有在每位同學開頭歸零，點數一路累積。</strong>第 1 位 60 分，第 2 位開始就是 60 + 54 + ……，越加越大，後面每個人都算成金牌。</p>
+    <p>修正：把 <code class="inline">int taskPoints = 0;</code> 搬進<strong>外層迴圈裡面、內層迴圈之前</strong>。</p>
+  </details>
+  <div class="callout"><strong>重要提醒：</strong>「合計是 20」只能抓到<strong>漏數或重複數</strong>。這個錯誤合計照樣是 20，所以一定還要用已知答案的測資（6 / 8 / 6）核對。</div>
+<aside class="note"><strong>備課與帶領：</strong>36–38 分鐘。先讓學生預測，再執行。這個錯誤合計照樣是 20（19 + 1 + 0），要明確帶出：自我檢查只能抓漏數，抓不到計算錯，一定要有已知答案的測資。</aside></section>
+
+<section class="slide" id="slide-11" data-title="下課前，確認三件事">
+  <p class="kicker">離堂檢核</p>
+  <h1>下課前，確認三件事</h1>
+  <div class="quiz" id="quiz">
+    <fieldset>
+      <legend>1. goldCount、silverCount、failCount 要在哪裡設成 0？</legend>
+      <label><input type="radio" name="q1" value="0">在迴圈裡面，每位同學開頭</label>
+      <label><input type="radio" name="q1" value="1">在迴圈之前，只做一次</label>
+      <label><input type="radio" name="q1" value="0">在 return 0; 之後</label>
+    </fieldset>
+    <fieldset>
+      <legend>2. 外層 i 跑 20 圈、內層 j 跑 3 圈，cin 一共執行幾次？</legend>
+      <label><input type="radio" name="q2" value="0">23 次</label>
+      <label><input type="radio" name="q2" value="0">20 次</label>
+      <label><input type="radio" name="q2" value="1">60 次</label>
+    </fieldset>
+    <fieldset>
+      <legend>3. 巢狀迴圈版裡，taskPoints = 0 要放在哪裡？</legend>
+      <label><input type="radio" name="q3" value="1">外層迴圈裡面、內層迴圈之前</label>
+      <label><input type="radio" name="q3" value="0">整支程式的最前面</label>
+      <label><input type="radio" name="q3" value="0">內層迴圈裡面</label>
+    </fieldset>
+    <div class="quiz-actions">
+      <button class="btn" id="check" type="button">檢查答案</button>
+      <button class="btn ghost" id="reset" type="button">重新作答</button>
+      <span id="feedback" role="status"></span>
+    </div>
+  </div>
+  <div class="callout">請用一句話說明：為什麼計數器歸零在迴圈之前，而 taskPoints 歸零在外層迴圈裡面？</div>
+<aside class="note"><strong>備課與帶領：</strong>38–40 分鐘。檢核三題之外，口頭追問最後那題，要聽到「計數器是全班共用，每位同學的點數是個人的」。下週預告：函式。</aside></section>
+
+</main>
+
+<footer>
+  <div class="progress" aria-hidden="true"><div class="progress-fill" id="pfill"></div></div>
+  <div class="footer-bar">
+    <button id="prev" type="button">← 上一頁</button>
+    <label class="jump-wrap"><span class="sr-only">選擇頁面</span><select id="jump"></select></label>
+    <span id="count"></span>
+    <button id="next" type="button">下一頁 →</button>
+  </div>
+</footer>
+
+</div>
+
+<script>
+(function(){
+  var pages=[].slice.call(document.querySelectorAll('.slide')),
+      jump=document.getElementById('jump'),
+      count=document.getElementById('count'),
+      prev=document.getElementById('prev'),
+      next=document.getElementById('next'),
+      pfill=document.getElementById('pfill'),
+      n=0;
+
+  pages.forEach(function(p,i){
+    var o=document.createElement('option');
+    o.value=i;o.textContent=(i+1)+'. '+p.getAttribute('data-title');
+    jump.appendChild(o);
+  });
+
+  function go(i){
+    n=Math.max(0,Math.min(i,pages.length-1));
+    pages.forEach(function(p,k){
+      var on=k===n;
+      p.classList.toggle('active',on);
+      if(on){p.inert=false;}else{p.setAttribute('inert','');}
+    });
+    jump.value=String(n);
+    count.textContent=(n+1)+' / '+pages.length;
+    prev.disabled=n===0;
+    next.disabled=n===pages.length-1;
+    pfill.style.width=(((n+1)/pages.length)*100)+'%';
+    try{history.replaceState(null,'','#slide-'+(n+1));}catch(e){}
+    var m=document.getElementById('main');
+    if(m){m.scrollTop=0;}
+  }
+
+  function fromHash(){
+    var m=location.hash.match(/^#slide-(\d+)$/);
+    go(m?parseInt(m[1],10)-1:0);
+  }
+
+  jump.addEventListener('change',function(){go(parseInt(jump.value,10));});
+  prev.addEventListener('click',function(){go(n-1);});
+  next.addEventListener('click',function(){go(n+1);});
+  window.addEventListener('hashchange',fromHash);
+
+  document.addEventListener('keydown',function(e){
+    var t=e.target;
+    if(t&&(t.tagName==='INPUT'||t.tagName==='SELECT'||t.tagName==='TEXTAREA'||t.isContentEditable))return;
+    if(e.key==='ArrowLeft'){go(n-1);}
+    else if(e.key==='ArrowRight'){go(n+1);}
+    else if(e.key==='Home'){go(0);}
+    else if(e.key==='End'){go(pages.length-1);}
+  });
+
+  var sx=0,sy=0,st=0;
+  document.addEventListener('touchstart',function(e){
+    if(e.touches.length!==1){sx=null;return;}
+    sx=e.touches[0].clientX;sy=e.touches[0].clientY;st=Date.now();
+  },{passive:true});
+  document.addEventListener('touchend',function(e){
+    if(sx===null)return;
+    var dx=e.changedTouches[0].clientX-sx,
+        dy=e.changedTouches[0].clientY-sy;
+    sx=null;
+    if(Date.now()-st>800)return;
+    if(Math.abs(dx)<55||Math.abs(dx)<Math.abs(dy)*1.3)return;
+    var src=e.target;
+    while(src&&src!==document.body){
+      if(src.tagName==='PRE'||src.tagName==='SELECT'||src.tagName==='INPUT')return;
+      src=src.parentNode;
+    }
+    go(n+(dx<0?1:-1));
+  },{passive:true});
+
+  [].slice.call(document.querySelectorAll('.copy')).forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var pre=btn.parentNode.querySelector('pre');
+      var txt=pre?pre.textContent:'';
+      function done(){btn.textContent='已複製';setTimeout(function(){btn.textContent='複製';},1600);}
+      if(navigator.clipboard&&navigator.clipboard.writeText){
+        navigator.clipboard.writeText(txt).then(done,function(){fallback();});
+      }else{fallback();}
+      function fallback(){
+        try{
+          var ta=document.createElement('textarea');
+          ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';
+          document.body.appendChild(ta);ta.select();
+          document.execCommand('copy');document.body.removeChild(ta);done();
+        }catch(err){btn.textContent='複製失敗';}
+      }
+    });
+  });
+
+  var steps=[17,20,23,26],si=1;
+  function applyFont(){document.documentElement.style.fontSize=steps[si]+'px';}
+  document.getElementById('fminus').addEventListener('click',function(){if(si>0){si--;applyFont();}});
+  document.getElementById('fplus').addEventListener('click',function(){if(si<steps.length-1){si++;applyFont();}});
+
+  var fsBtn=document.getElementById('fs');
+  fsBtn.addEventListener('click',function(){
+    try{
+      if(document.fullscreenElement){document.exitFullscreen();}
+      else if(document.documentElement.requestFullscreen){document.documentElement.requestFullscreen();}
+      else{fsBtn.disabled=true;}
+    }catch(e){fsBtn.disabled=true;}
+  });
+
+  var check=document.getElementById('check'),
+      reset=document.getElementById('reset'),
+      fb=document.getElementById('feedback');
+  if(check){
+    check.addEventListener('click',function(){
+      var score=0,total=0;
+      ['q1','q2','q3'].forEach(function(name){
+        var opts=[].slice.call(document.querySelectorAll('input[name="'+name+'"]'));
+        if(!opts.length)return;total++;
+        opts.forEach(function(o){
+          o.parentNode.style.background='';
+          if(o.checked&&o.value==='1'){score++;}
+        });
+      });
+      fb.className='';
+      if(score===total){fb.textContent='全部答對，你可以下課了。';fb.className='ok';}
+      else{fb.textContent='答對 '+score+' / '+total+' 題，再核對一次頁面上的重點。';fb.className='no';}
+    });
+    reset.addEventListener('click',function(){
+      [].slice.call(document.querySelectorAll('#quiz input[type=radio]')).forEach(function(o){o.checked=false;});
+      fb.textContent='';fb.className='';
+    });
+  }
+
+  fromHash();
+})();
+</script>
+</body>
+</html>
