@@ -1,0 +1,590 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>程式小測驗｜C++ 五題</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f2ec;color:#1d2a35;font:17px/1.7 "Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif}
+header{background:linear-gradient(120deg,#12333f,#0d4a48);color:#fff;padding:1.4rem 1rem}
+header div,main{max-width:46rem;margin:0 auto}
+h1{margin:0;font-size:1.5rem}header p{margin:.3rem 0 0;color:#cfe6e3;font-size:.95rem}
+main{padding:1rem}
+.card{background:#fff;border:1px solid #e2ddd2;border-radius:12px;padding:1.1rem;margin:0 0 1rem}
+h2{font-size:1.15rem;margin:0 0 .4rem;display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
+.num{background:#0d6e6a;color:#fff;border-radius:8px;width:1.9rem;height:1.9rem;display:inline-flex;align-items:center;justify-content:center}
+.tag{font-size:.75rem;background:#e2f0ee;color:#0a524f;border-radius:99px;padding:.1rem .6rem}
+ol{padding-left:1.3rem;margin:.3rem 0}
+dl{display:grid;grid-template-columns:auto 1fr;gap:.2rem .8rem;background:#f5f2ec;border-radius:8px;padding:.6rem .9rem;margin:.6rem 0}
+dt{color:#5a6670}dd{margin:0;font-family:Consolas,monospace}
+label{display:block;font-weight:700;margin:.7rem 0 .25rem}
+input,textarea{width:100%;font:inherit;border:1px solid #9aa5ac;border-radius:8px;padding:.55rem .7rem;background:#fff;color:inherit}
+textarea.code,textarea.manual{font:15px/1.55 Consolas,"Courier New",monospace}
+input{max-width:12rem}
+.btn{margin-top:.8rem;font:inherit;font-weight:700;background:#0d6e6a;color:#fff;border:0;border-radius:8px;padding:.6rem 1.2rem;cursor:pointer}
+.btn:hover{background:#0a524f}
+:focus-visible{outline:3px solid #d98b1f;outline-offset:2px}
+.msg{margin:.4rem 0 0;font-weight:700;color:#0a524f}.msg:empty{display:none}.msg.warn{color:#a3352b}
+.manual{margin-top:.5rem}
+</style>
+</head>
+<body>
+<header><div><h1>程式小測驗</h1><p>C++／Code::Blocks・共 5 題（1 到 4 題基本，第 5 題挑戰）</p></div></header>
+<main>
+<div class="card">
+<ol><li>先讀完題目，想想要用什麼工具或語法，寫在「先想一想」。</li><li>在 Code::Blocks 寫好程式，按 F9 執行。</li><li>把程式碼和執行結果貼到下面的欄位。</li><li>按「複製回答」，到 Google Classroom 貼上並送出。</li><li>重新整理或關閉網頁，填過的內容會消失。</li></ol>
+<label for="who">姓名</label><input id="who" autocomplete="off" maxlength="20">
+</div>
+<section class="card" data-n="1" aria-labelledby="t1">
+<h2 id="t1"><span class="num">1</span>小安的闖關成績單<span class="tag">基本</span></h2>
+<p>校園闖關日，小安跑完了三個關卡，每一關都拿到一些點數。主辦單位宣布：只要完成三關，每人再加送 5 點。<br>請寫一支程式，幫小安算出最後一共有幾點。程式只需要印出一個數字。</p>
+<dl><dt>測試輸入</dt><dd>20 30 25</dd><dt>應該印出</dt><dd>80</dd></dl>
+<label for="h1">先想一想：你打算用什麼語法？為什麼？</label>
+<textarea id="h1" rows="2"></textarea>
+<label for="c1">貼上你的程式碼</label>
+<textarea id="c1" class="code" rows="8" spellcheck="false" autocapitalize="off" autocorrect="off"></textarea>
+<label for="o1">執行結果</label>
+<textarea id="o1" rows="2" spellcheck="false"></textarea>
+<button type="button" class="btn copy">複製第 1 題的回答</button>
+<p class="msg" role="status"></p>
+<textarea class="manual" rows="6" readonly hidden aria-label="第 1 題回答內容"></textarea>
+</section>
+<section class="card" data-n="2" aria-labelledby="t2">
+<h2 id="t2"><span class="num">2</span>誰可以上台領獎<span class="tag">基本</span></h2>
+<p>活動結束要頒獎了。總點數（已經含加送的點數）達到 90 點的同學領金牌；不到 90 點但有 60 點以上的領銀牌；其他同學這次沒有過關。<br>請寫一支程式，讀入一位同學的總點數，印出「金牌」「銀牌」或「未過關」。<br>請分別用 90、60、59 各執行一次，確認剛好在分界上的同學沒有被分錯。</p>
+<dl><dt>測試輸入</dt><dd>90（再測 60、59）</dd><dt>應該印出</dt><dd>金牌（60 印銀牌，59 印未過關）</dd></dl>
+<label for="h2">先想一想：你打算用什麼語法？為什麼？</label>
+<textarea id="h2" rows="2"></textarea>
+<label for="c2">貼上你的程式碼</label>
+<textarea id="c2" class="code" rows="8" spellcheck="false" autocapitalize="off" autocorrect="off"></textarea>
+<label for="o2">執行結果</label>
+<textarea id="o2" rows="2" spellcheck="false"></textarea>
+<button type="button" class="btn copy">複製第 2 題的回答</button>
+<p class="msg" role="status"></p>
+<textarea class="manual" rows="6" readonly hidden aria-label="第 2 題回答內容"></textarea>
+</section>
+<section class="card" data-n="3" aria-labelledby="t3">
+<h2 id="t3"><span class="num">3</span>這一組有幾個人過關<span class="tag">基本</span></h2>
+<p>小組長手上有組內 5 位同學的三關總和（還沒加送點數）。每人加上 5 點後，有 60 點以上就算過關。老師想知道這一組過關了幾個人。<br>請寫一支程式，依序讀入 5 個數字，最後印出過關人數。想一想：同樣的動作要做 5 次，有沒有不用把程式碼抄 5 遍的寫法？</p>
+<dl><dt>測試輸入</dt><dd>60 54 55 30 85</dd><dt>應該印出</dt><dd>3</dd></dl>
+<label for="h3">先想一想：你打算用什麼語法？為什麼？</label>
+<textarea id="h3" rows="2"></textarea>
+<label for="c3">貼上你的程式碼</label>
+<textarea id="c3" class="code" rows="8" spellcheck="false" autocapitalize="off" autocorrect="off"></textarea>
+<label for="o3">執行結果</label>
+<textarea id="o3" rows="2" spellcheck="false"></textarea>
+<button type="button" class="btn copy">複製第 3 題的回答</button>
+<p class="msg" role="status"></p>
+<textarea class="manual" rows="6" readonly hidden aria-label="第 3 題回答內容"></textarea>
+</section>
+<section class="card" data-n="4" aria-labelledby="t4">
+<h2 id="t4"><span class="num">4</span>自由闖關區<span class="tag">基本</span></h2>
+<p>自由闖關區沒有限制關卡數，有人玩 2 關，有人玩 10 關。同學每玩完一關就輸入那一關的點數，不想再玩時輸入 -1 離開。<br>請寫一支程式，在同學離開時印出「點數總和」和「玩了幾關」兩個數字，中間用空格分開。-1 只是離開的記號，不算點數，也不算一關。</p>
+<dl><dt>測試輸入</dt><dd>20 30 25 -1</dd><dt>應該印出</dt><dd>75 3</dd></dl>
+<label for="h4">先想一想：你打算用什麼語法？為什麼？</label>
+<textarea id="h4" rows="2"></textarea>
+<label for="c4">貼上你的程式碼</label>
+<textarea id="c4" class="code" rows="8" spellcheck="false" autocapitalize="off" autocorrect="off"></textarea>
+<label for="o4">執行結果</label>
+<textarea id="o4" rows="2" spellcheck="false"></textarea>
+<button type="button" class="btn copy">複製第 4 題的回答</button>
+<p class="msg" role="status"></p>
+<textarea class="manual" rows="6" readonly hidden aria-label="第 4 題回答內容"></textarea>
+</section>
+<section class="card" data-n="5" aria-labelledby="t5">
+<h2 id="t5"><span class="num">5</span>幫大會做一個評獎工具<span class="tag">挑戰</span></h2>
+<p>大會有很多地方都要判斷獎牌，不想每次都重寫一遍。請你把判斷獎牌的工作做成一個名叫 grade 的工具：交給它一個總點數，它交回「金牌」「銀牌」或「未過關」（規則同第 2 題）。<br>接著用這個工具幫 6 位同學評獎。依序讀入 6 人的三關總和，每人先加送 5 點，最後印出金牌、銀牌、未過關各有幾人（三個數字用空格分開）。</p>
+<dl><dt>測試輸入</dt><dd>60 54 85 30 55 100</dd><dt>應該印出</dt><dd>2 2 2</dd></dl>
+<label for="h5">先想一想：你打算用什麼語法？為什麼？</label>
+<textarea id="h5" rows="2"></textarea>
+<label for="c5">貼上你的程式碼</label>
+<textarea id="c5" class="code" rows="8" spellcheck="false" autocapitalize="off" autocorrect="off"></textarea>
+<label for="o5">執行結果</label>
+<textarea id="o5" rows="2" spellcheck="false"></textarea>
+<button type="button" class="btn copy">複製第 5 題的回答</button>
+<p class="msg" role="status"></p>
+<textarea class="manual" rows="6" readonly hidden aria-label="第 5 題回答內容"></textarea>
+</section>
+<div class="card">
+<button type="button" class="btn" id="all">複製全部已作答的題目</button>
+<p class="msg" role="status"></p>
+<textarea class="manual" rows="10" readonly hidden aria-label="全部回答內容"></textarea>
+</div>
+</main>
+<script>
+(function(){
+  window.addEventListener('beforeunload',function(e){
+    var typed=[].slice.call(document.querySelectorAll('textarea.code')).some(function(f){return f.value;});
+    if(typed){e.preventDefault();e.returnValue='';}
+  });
+  function v(id){return document.getElementById(id).value.replace(/\s+$/,'');}
+  function answer(n){return '題號：'+n+'\n我打算用的語法和理由：\n'+v('h'+n)+'\n程式碼：\n'+v('c'+n)+'\n執行結果：\n'+v('o'+n);}
+  function say(box,text,warn){var m=box.querySelector('.msg');m.textContent=text;m.className=warn?'msg warn':'msg';}
+  function copy(box,text){
+    var m=box.querySelector('.manual');m.value=text;m.hidden=true;
+    function ok(){say(box,'已複製，到 Classroom 按貼上（Ctrl+V）。');}
+    function fail(){m.hidden=false;m.focus();m.select();say(box,'無法自動複製，請按 Ctrl+C 複製下面的內容。',true);}
+    function old(){m.hidden=false;m.select();var r=false;try{r=document.execCommand('copy');}catch(e){}if(r){m.hidden=true;ok();}else fail();}
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(text).then(ok,old);else old();
+  }
+  function seatOk(box){if(v('who').trim())return true;say(box,'請先填最上面的姓名。',true);return false;}
+  [].slice.call(document.querySelectorAll('.copy')).forEach(function(b){
+    b.addEventListener('click',function(){
+      var box=b.closest('section'),n=box.getAttribute('data-n');
+      if(!seatOk(box))return;
+      if(!v('h'+n).trim()||!v('c'+n)||!v('o'+n)){say(box,'想法、程式碼、執行結果都要填。',true);return;}
+      copy(box,'姓名：'+v('who').trim()+'\n'+answer(n));
+    });
+  });
+  document.getElementById('all').addEventListener('click',function(){
+    var box=this.parentNode;
+    if(!seatOk(box))return;
+    var done=[1,2,3,4,5].filter(function(n){return v('c'+n);});
+    if(!done.length){say(box,'還沒有任何程式碼。',true);return;}
+    copy(box,'姓名：'+v('who').trim()+'\n\n'+done.map(answer).join('\n\n'));
+  });
+})();
+</script>
+<script data-pplx-inline-edit>
+(function () {
+  if (window === window.top) return;
+
+  const allowedParentOrigins = ["https://www.perplexity.ai","https://perplexity.ai","https://testing.perplexity.ai","https://staging.perplexity.ai","https://*.preview.i.perplexity.ai","http://perplexity.localhost","http://localhost:1420","http://127.0.0.1:1420","http://localhost:3000","http://127.0.0.1:3000","http://localhost:5173","http://127.0.0.1:5173"];
+  const MAX_FONT_BYTES = 500 * 1024;
+  const MAX_TOTAL_FONT_BYTES = 2 * 1024 * 1024;
+  const DEFAULT_LINE_HEIGHT = 16;
+  let scrollForwarding = false;
+  let scrollRaf = 0;
+  let trustedTopOrigin = null;
+
+  // Allow entries like "https://*.preview.i.perplexity.ai" — the wildcard
+  // matches a single DNS label (no dots), so "https://*.foo" cannot stretch
+  // across multiple labels.
+  function matchesAllowedOrigin(origin) {
+    if (!origin) return false;
+    for (const entry of allowedParentOrigins) {
+      if (!entry.includes("*")) {
+        if (entry === origin) return true;
+        continue;
+      }
+      const pattern = new RegExp(
+        "^" +
+          entry.replace(/[.+?^${}()|[\]\\]/g, "\\$&").replace(/\*/g, "[^.]+") +
+          "$",
+      );
+      if (pattern.test(origin)) return true;
+    }
+    return false;
+  }
+
+  // Trust decision: when the sender is same-origin-visible (event.origin is a
+  // real origin like https://www.perplexity.ai) we trust event.origin directly.
+  // When event.origin is "null" (opaque broker srcdoc), we fall back to the
+  // broker's stamped `parentOrigin` to identify the top window. The fallback
+  // is claim-only — we rely on the browser's native `targetOrigin` enforcement
+  // on the response path (see postToTrustedTop) to ensure replies can't be
+  // delivered to anyone but the actual top window of that claimed origin.
+  function getTrustedParentOrigin(event) {
+    const forwardedParentOrigin =
+      typeof event.data.parentOrigin === "string" ? event.data.parentOrigin : null;
+    const parentOrigin = event.origin === "null" ? forwardedParentOrigin : event.origin;
+    return matchesAllowedOrigin(parentOrigin) ? parentOrigin : null;
+  }
+
+  // All responses go to window.top with targetOrigin = the allowlisted origin.
+  // An attacker that iframes us inside their own null-origin broker can claim
+  // any parentOrigin they like, but the browser will drop the reply whenever
+  // the real top's origin doesn't match — so the screenshot never leaves.
+  function postToTrustedTop(message) {
+    if (!trustedTopOrigin) return;
+    try {
+      window.top.postMessage(message, trustedTopOrigin);
+    } catch (_error) {}
+  }
+
+  const PICK_CAPABILITIES = ["pick"];
+  const PICK_CHAIN_LENGTH = 4;
+  const PICK_MAX_TEXT_CHARS = 120;
+  const PICK_MAX_HTML_CHARS = 300;
+
+  function truncate(value, maxChars) {
+    return value.length > maxChars ? value.slice(0, maxChars - 1) + "…" : value;
+  }
+
+  function isPickableElement(element) {
+    return (
+      element instanceof Element &&
+      element !== document.documentElement &&
+      element !== document.body
+    );
+  }
+
+  function resolvePickTarget(x, y) {
+    if (!Number.isFinite(x) || !Number.isFinite(y)) return null;
+    const element = document.elementFromPoint(x, y);
+    return isPickableElement(element) ? element.closest("svg") || element : null;
+  }
+
+  function pickLabel(element) {
+    if (element.id) return element.localName + "#" + element.id;
+    return [element.localName].concat(Array.from(element.classList).slice(0, 2)).join(".");
+  }
+
+  // Only attributes that help find the element in source. data-* values and URL
+  // query strings or fragments can carry tokens.
+  const PICK_ATTRIBUTES = new Set([
+    "id",
+    "class",
+    "name",
+    "type",
+    "role",
+    "alt",
+    "aria-label",
+    "href",
+    "src",
+  ]);
+
+  function pickAttributeValue(attribute) {
+    return attribute.name === "href" || attribute.name === "src"
+      ? attribute.value.split(/[?#]/)[0]
+      : attribute.value;
+  }
+
+  function describePickElement(element) {
+    const chain = [];
+    for (
+      let current = element;
+      isPickableElement(current) && chain.length < PICK_CHAIN_LENGTH;
+      current = current.parentElement
+    ) {
+      chain.unshift(current);
+    }
+    const attributes = Array.from(element.attributes)
+      .filter((attribute) => PICK_ATTRIBUTES.has(attribute.name))
+      .map((attribute) => ` ${attribute.name}="${pickAttributeValue(attribute).replace(/"/g, "&quot;")}"`)
+      .join("");
+    const text = (element.innerText || element.textContent || "").replace(/\s+/g, " ").trim();
+    return {
+      chain: chain.map(pickLabel),
+      html: truncate(`<${element.localName}${attributes}>`, PICK_MAX_HTML_CHARS),
+      text: text ? truncate(text, PICK_MAX_TEXT_CHARS) : undefined,
+    };
+  }
+
+  // Hover asks once per frame, and innerText on a large section forces layout,
+  // so only the rect is re-read while the pointer stays on the same element.
+  // Clicks ask for fresh details since the page may have changed the element.
+  let lastPick = null;
+
+  function describePickTarget(element, fresh) {
+    if (fresh || lastPick?.element !== element) {
+      lastPick = { element, details: describePickElement(element) };
+    }
+    const rect = element.getBoundingClientRect();
+    return {
+      rect: { x: rect.left, y: rect.top, width: rect.width, height: rect.height },
+      ...lastPick.details,
+    };
+  }
+
+  function inlineAll(original, clone) {
+    if (original.nodeType !== 1 || clone.nodeType !== 1) return;
+
+    try {
+      const computedStyle = getComputedStyle(original);
+      // cssText on a computed style is the serialized declaration in modern
+      // Chromium/Safari — a single read beats enumerating ~400 longhand
+      // properties. Firefox returns "" here, so we fall back on empty.
+      const serialized = computedStyle.cssText;
+      if (serialized) {
+        clone.style.cssText = serialized;
+      } else {
+        const parts = new Array(computedStyle.length);
+        for (let index = 0; index < computedStyle.length; index += 1) {
+          const property = computedStyle[index];
+          parts[index] = `${property}:${computedStyle.getPropertyValue(property)};`;
+        }
+        clone.style.cssText = parts.join("");
+      }
+    } catch (_error) {}
+
+    const originalChildren = original.children;
+    const clonedChildren = clone.children;
+    for (
+      let index = 0;
+      index < originalChildren.length && index < clonedChildren.length;
+      index += 1
+    ) {
+      inlineAll(originalChildren[index], clonedChildren[index]);
+    }
+  }
+
+  function extractFontUrl(srcValue) {
+    const matches = [
+      ...srcValue.matchAll(
+        /url\(["']?([^"')]+)["']?\)(?:\s*format\(["']?([^"')]+)["']?\))?/gi,
+      ),
+    ];
+    if (matches.length === 0) return null;
+    const woff2 = matches.find((m) => m[2] && m[2].toLowerCase().includes("woff2"));
+    if (woff2) return woff2[1];
+    const woff = matches.find((m) => m[2] && m[2].toLowerCase().includes("woff"));
+    if (woff) return woff[1];
+    return matches[0][1];
+  }
+
+  // Cache resolved font URL -> data URI across captures. Fonts on a page
+  // essentially never change, and a batch run emits multiple captures back to
+  // back — without this we'd refetch + re-base64 every time.
+  const fontDataUriCache = new Map();
+  const SRC_DECLARATION_RE = /src\s*:\s*[^;}]+/i;
+
+  async function fetchAsDataUri(url) {
+    if (fontDataUriCache.has(url)) return fontDataUriCache.get(url);
+    let dataUri = null;
+    try {
+      const response = await fetch(url, { mode: "cors", credentials: "omit" });
+      if (response.ok) {
+        const blob = await response.blob();
+        if (blob.size <= MAX_FONT_BYTES) {
+          dataUri = await new Promise((resolve) => {
+            const reader = new FileReader();
+            reader.onloadend = () =>
+              resolve(typeof reader.result === "string" ? reader.result : null);
+            reader.onerror = () => resolve(null);
+            reader.readAsDataURL(blob);
+          });
+        }
+      }
+    } catch (_error) {
+      dataUri = null;
+    }
+    fontDataUriCache.set(url, dataUri);
+    return dataUri;
+  }
+
+  function collectFontFaceRuleTexts() {
+    const rules = [];
+    for (const sheet of document.styleSheets) {
+      let cssRules;
+      try {
+        cssRules = sheet.cssRules;
+      } catch (_error) {
+        continue;
+      }
+      if (!cssRules) continue;
+      for (const rule of cssRules) {
+        const cssText = rule.cssText || "";
+        if (cssText.startsWith("@font-face")) rules.push(cssText);
+      }
+    }
+    return rules;
+  }
+
+  async function buildInlinedFontCss() {
+    const ruleTexts = collectFontFaceRuleTexts();
+    if (ruleTexts.length === 0) return null;
+
+    const resolved = ruleTexts.map((cssText) => {
+      if (!SRC_DECLARATION_RE.test(cssText)) return null;
+      const srcMatch = cssText.match(/src\s*:\s*([^;}]+)[;}]/i);
+      if (!srcMatch) return null;
+      const url = extractFontUrl(srcMatch[1]);
+      if (!url) return null;
+      try {
+        return { cssText, url: new URL(url, document.baseURI).href };
+      } catch (_error) {
+        return null;
+      }
+    });
+
+    const dataUris = await Promise.all(
+      resolved.map((entry) => (entry ? fetchAsDataUri(entry.url) : Promise.resolve(null))),
+    );
+
+    const inlined = [];
+    let totalBytes = 0;
+    for (let index = 0; index < resolved.length; index += 1) {
+      const entry = resolved[index];
+      const dataUri = dataUris[index];
+      if (!entry || !dataUri) continue;
+      const approxBytes = dataUri.length * 0.75;
+      if (totalBytes + approxBytes > MAX_TOTAL_FONT_BYTES) break;
+      totalBytes += approxBytes;
+      inlined.push(entry.cssText.replace(SRC_DECLARATION_RE, `src: url("${dataUri}")`));
+    }
+    return inlined.length > 0 ? inlined.join("\n") : null;
+  }
+
+  function stripExternal(clone) {
+    const images = clone.querySelectorAll("img");
+    for (let index = 0; index < images.length; index += 1) {
+      const src = images[index].getAttribute("src");
+      if (src && !src.startsWith("data:")) images[index].removeAttribute("src");
+    }
+
+    const elements = clone.querySelectorAll("*");
+    for (let index = 0; index < elements.length; index += 1) {
+      const style = elements[index].style.cssText;
+      if (style && style.includes("url(")) {
+        elements[index].style.cssText = style.replace(
+          /url\(["']?(?!data:)[^)"']*["']?\)/gi,
+          "none",
+        );
+      }
+    }
+  }
+
+  function emitScroll() {
+    scrollRaf = 0;
+    if (!scrollForwarding) return;
+    postToTrustedTop({
+      type: "INLINE_EDIT_SCROLL",
+      scrollX: window.scrollX,
+      scrollY: window.scrollY,
+      capabilities: PICK_CAPABILITIES,
+    });
+  }
+
+  window.addEventListener(
+    "scroll",
+    function () {
+      if (!scrollForwarding || scrollRaf) return;
+      scrollRaf = requestAnimationFrame(emitScroll);
+    },
+    { passive: true, capture: true },
+  );
+
+  async function handleCaptureRequest(event) {
+    const requestId = event.data.requestId;
+    const scrollX = window.scrollX;
+    const scrollY = window.scrollY;
+    const width = window.innerWidth;
+    const height = window.innerHeight;
+
+    function postResult(dataUrl) {
+      postToTrustedTop({
+        type: "INLINE_EDIT_SCREENSHOT_RESULT",
+        requestId,
+        dataUrl,
+        scrollX,
+        scrollY,
+      });
+    }
+
+    try {
+      // Wait for any pending web fonts to resolve so both inline metrics and
+      // the @font-face inlining below see the same loaded faces.
+      if (document.fonts && document.fonts.ready) {
+        try {
+          await document.fonts.ready;
+        } catch (_error) {}
+      }
+
+      const clone = document.documentElement.cloneNode(true);
+      inlineAll(document.documentElement, clone);
+
+      const removedNodes = clone.querySelectorAll("script,link[rel=\"stylesheet\"],style");
+      for (let index = 0; index < removedNodes.length; index += 1) {
+        removedNodes[index].remove();
+      }
+
+      stripExternal(clone);
+
+      // Re-embed web fonts as data-URI @font-face rules so the SVG rasterizer
+      // can resolve them — external font URLs aren't fetched during
+      // foreignObject rendering, which would otherwise force a fallback face
+      // and change text metrics.
+      const inlinedFontCss = await buildInlinedFontCss();
+      if (inlinedFontCss) {
+        const styleEl = document.createElement("style");
+        styleEl.textContent = inlinedFontCss;
+        const head = clone.querySelector("head");
+        if (head) head.appendChild(styleEl);
+        else clone.insertBefore(styleEl, clone.firstChild);
+      }
+
+      const html = new XMLSerializer().serializeToString(clone);
+      const svg =
+        `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}">` +
+        '<foreignObject width="100%" height="100%">' +
+        `<div xmlns="http://www.w3.org/1999/xhtml" style="width:${width}px;height:${height}px;overflow:hidden">` +
+        `<div style="position:relative;left:-${scrollX}px;top:-${scrollY}px">` +
+        html +
+        "</div></div></foreignObject></svg>";
+      const svgUrl = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
+      const image = new Image();
+      image.onload = function () {
+        const canvas = document.createElement("canvas");
+        canvas.width = width;
+        canvas.height = height;
+        canvas.getContext("2d").drawImage(image, 0, 0);
+        postResult(canvas.toDataURL("image/png"));
+      };
+      image.onerror = function () {
+        postResult(null);
+      };
+      image.src = svgUrl;
+    } catch (_error) {
+      postResult(null);
+    }
+  }
+
+  window.addEventListener("message", function (event) {
+    if (!event.data) return;
+    // Only accept messages from the direct parent frame. Blocks sibling /
+    // unrelated-window postMessage senders that could otherwise reach us.
+    if (event.source !== window.parent) return;
+
+    const trustedParentOrigin = getTrustedParentOrigin(event);
+    if (!trustedParentOrigin) return;
+    trustedTopOrigin = trustedParentOrigin;
+
+    if (event.data.type === "INLINE_EDIT_PICK") {
+      const element = resolvePickTarget(event.data.x, event.data.y);
+      postToTrustedTop({
+        type: "INLINE_EDIT_PICK_RESULT",
+        seq: event.data.seq,
+        target: element ? describePickTarget(element, event.data.fresh === true) : null,
+      });
+      return;
+    }
+
+    if (event.data.type === "INLINE_EDIT_SCROLL_START") {
+      scrollForwarding = true;
+      emitScroll();
+      return;
+    }
+
+    if (event.data.type === "INLINE_EDIT_SCROLL_STOP") {
+      scrollForwarding = false;
+      if (scrollRaf) cancelAnimationFrame(scrollRaf);
+      scrollRaf = 0;
+      return;
+    }
+
+    if (event.data.type === "INLINE_EDIT_SCROLL_BY") {
+      const { deltaX, deltaY, deltaMode } = event.data;
+      if (!scrollForwarding || !Number.isFinite(deltaX) || !Number.isFinite(deltaY)) return;
+      if (deltaMode !== 0 && deltaMode !== 1 && deltaMode !== 2) return;
+      const lineHeight =
+        parseFloat(getComputedStyle(document.documentElement).lineHeight) || DEFAULT_LINE_HEIGHT;
+      const scaleX = deltaMode === 1 ? lineHeight : deltaMode === 2 ? window.innerWidth : 1;
+      const scaleY = deltaMode === 1 ? lineHeight : deltaMode === 2 ? window.innerHeight : 1;
+      // The selection overlay receives the wheel event instead of this iframe.
+      // Instant scrolling preserves trackpad deltas even on smooth-scroll sites.
+      window.scrollBy({ left: deltaX * scaleX, top: deltaY * scaleY, behavior: "instant" });
+      emitScroll();
+      return;
+    }
+
+    if (event.data.type !== "INLINE_EDIT_CAPTURE_REQUEST") return;
+
+    handleCaptureRequest(event);
+  });
+})();
+
+
+</script></body>
+</html>
